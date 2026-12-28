@@ -42,9 +42,15 @@ conform.setup({
         python = { "ruff_organize_imports", "ruff_fix", "ruff_format" },
         rust = { "rustfmt" },
         zig = { "zigfmt" },
+        odin = { "odinfmt" },
         ["*"] = { "trim_whitespace" },
     },
     formatters = {
+        odinfmt = {
+            command = "mise",
+            prepend_args = { "exec", "--", "odinfmt" },
+            cwd = function(_, ctx) return ctx.dirname end,
+        },
         ["biome-check"] = {
             condition = has_biome_project,
         },
